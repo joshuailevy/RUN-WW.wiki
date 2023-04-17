@@ -24,7 +24,7 @@ where ```-o``` specifies the name of the output file. We can then perform trimmi
 
 As you'll note, there are a few options that have been specified here. ```-x``` specifies additional trimming for bases near the primer site, ```-e``` includes reads without primers (this is needed for Nextera sequencing, but is not necessary for standard amplicon sequencing approaches), and ```-m``` specifies the minimum read length required for reads to not be trimmed (this guards against possible sequencing artifacts, like [primer-dimers](https://en.wikipedia.org/wiki/Primer_dimer). The ```-i``` option denotes your input file, ```-b``` is the BED file containing primer coordinates, and ```-p``` is the prefix to use for your output files. For more information, these options and others can be checked by typing ```ivar trim -h```. We'll need to perform one additional sorting now, 
 
-samtools sort -o myfile.trimmed.sorted.bam myfile.trimmed.bam
+```samtools sort -o myfile.trimmed.sorted.bam myfile.trimmed.bam```
 
 Using this file, we can begin performing wastewater-specific analyses with [Freyja](https://github.com/andersen-lab/Freyja). The core functionality of freyja is broken down into two steps, the first of which is a single nucleotide variant (SNV) frequency calculation step, 
 
