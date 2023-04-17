@@ -6,7 +6,7 @@ For this work, we will use SARS-CoV-2 sequencing data, and thus need to acquire 
 
 We can then perform the alignment step using a variety of tools including minimap2 and bwa. This can be accomplished by running the command:
 
-```minimap2 -ax sr NC_045512_Hu-1.fasta $r1 $r2 > output.sam" ```
+```minimap2 -ax sr NC_045512_Hu-1.fasta $r1 $r2 > output.sam ```
 
 where r1 and r2 are the names of the forward and reverse read fastq files (something like myfile_R1_001.fastq.gz and myfile_R2_001.fastq.gz), respectively. The -a option specifies that we are making an alignment, the x specifies the format, which here is "sr" (short read sequencing). However this output format is not particularly space-efficient, so in practice we will convert to a binary format called BAM using the ```samtools view``` function. Rather than breaking this down into two separate steps, we can do this all in one step like this 
 
