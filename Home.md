@@ -4,5 +4,5 @@ This wiki contains introductory information on the basic bioinformatics methods 
 
 Contents:
 1. [Core bioinformatics functions](https://github.com/joshuailevy/RUN-WW/wiki/Core-bioinformatics-functions)
-2. [Bash Scripting](https://github.com/andersen-lab/Freyja/wiki/Terra-Workflow)
+2. [Bash Scripting](https://github.com/joshuailevy/RUN-WW/wiki/Bash-scripting)
 3. [Metadata and Plotting](https://github.com/joshuailevy/RUN-WW/wiki/Metadata-and-plotting)
