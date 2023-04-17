@@ -32,3 +32,32 @@ freyja variants "${baseName}.trimmed.sorted.bam" --variants "${baseName}.tsv" --
 
 freyja demix myfile.tsv "${baseName}.depth" --output "${baseName}.demixed"
 ```
+
+However, this is all still just for analyzing a single sample. If we have fastq files for many samples in the same folder, we can use a "for loop" to iteratively process each of the samples. We can use "wildcard" symbols to extract the base name from each file. In bash language, we can write this as
+
+```
+dir='fastq-folder'
+for fn in ${dir}/*R1_001.fastq.gz;
+    do
+       # extract basename from filename. Note: this will depend on the structure of the file name
+       baseName=${fn%%_R1_001.fastq.gz*}
+       r1="${baseName}_R1_001.fastq.gz"
+       r2="${baseName}_R2_001.fastq.gz"
+       # perform alignment
+       minimap2 -ax sr NC_045512_Hu-1.fasta $r1 $r2 | samtools view -bS - > "${baseName}.bam"
+
+       # sort the aligned reads
+
+       samtools sort -o "${baseName}.sorted.bam" "${baseName}.bam"
+       # perform trimming
+       ivar trim -x 4 -e -m 80 -i "${baseName}.sorted.bam" -b SARS-CoV-2_v4.primer.bed -p "${baseName}.trimmed"
+
+       #sort again prior to input into Freyja
+
+       samtools sort -o "${baseName}.trimmed.sorted.bam" "${baseName}.trimmed.bam"
+
+       freyja variants "${baseName}.trimmed.sorted.bam" --variants "${baseName}.tsv" --depths "${baseName}.depth" --ref NC_045512_Hu-1.fasta
+
+       freyja demix myfile.tsv "${baseName}.depth" --output "${baseName}.demixed"
+    done
+```
