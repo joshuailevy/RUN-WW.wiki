@@ -33,14 +33,14 @@ freyja variants "${baseName}.trimmed.sorted.bam" --variants "${baseName}.tsv" --
 freyja demix myfile.tsv "${baseName}.depth" --output "${baseName}.demixed"
 ```
 
-However, this is all still just for analyzing a single sample. If we have fastq files for many samples in the same folder, we can use a "for loop" to iteratively process each of the samples. We can use "wildcard" symbols to extract the base name from each file. In bash language, we can write this as
+However, this is all still just for analyzing a single sample. If we have fastq files for many samples in the same folder, we can use a "for loop" to iteratively process each of the samples. We can use "wildcard" symbols to extract the base name from each file. Here, we'll use the "*" wildcard to specify all files that contain a particular extension, and the "%" wildcard to remove the extension from the filename, resulting in the base name. In bash language, we can write this as
 
 ```
 dir='fastq-folder'
 for fn in ${dir}/*R1_001.fastq.gz;
     do
        # extract basename from filename. Note: this will depend on the structure of the file name
-       baseName=${fn%%_R1_001.fastq.gz*}
+       baseName=${fn%_R1_001.fastq.gz}
        r1="${baseName}_R1_001.fastq.gz"
        r2="${baseName}_R2_001.fastq.gz"
        # perform alignment
