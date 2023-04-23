@@ -4,7 +4,7 @@ After performing sequencing, we should have our data in fastq.gz (a compressed f
 For this work, we will use SARS-CoV-2 sequencing data, and thus need to acquire the standard reference genome (Hu-1). This can be obtained via NCBI [here](https://www.ncbi.nlm.nih.gov/nuccore/1798174254) (note the send to option in the top right, click that, then file, which should offer you a fasta file output via the drop-down menu). Let's rename this file **NC_045512_Hu-1.fasta**.
 
 
-The following steps will require the use of the terminal(also known as the "command line") to run the bioinformatics commands. For a brief primer on how the terminal works, (sandbox.bio)[https://sandbox.bio/] has an excellent tutorial on terminal basics. If you haven't yet done so, see the [setup page](https://github.com/joshuailevy/RUN-WW/wiki/Environment-Setup) for instructions. 
+The following steps will require the use of the terminal(also known as the "command line") to run the bioinformatics commands. For a brief primer on how the terminal works, [sandbox.bio](https://sandbox.bio/) has an excellent tutorial on terminal basics. If you haven't yet done so, see the [setup page](https://github.com/joshuailevy/RUN-WW/wiki/Environment-Setup) for instructions. 
 
 Once we are comfortable with the terminal, we can perform the alignment step using a variety of tools including minimap2 and bwa. Example files for use in this script are available in the [Code](https://github.com/joshuailevy/RUN-WW) part of this repository. This can be accomplished by running the command:
 
