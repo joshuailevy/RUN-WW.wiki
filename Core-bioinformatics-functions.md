@@ -14,13 +14,13 @@ where r1 and r2 are the names of the forward and reverse read fastq files (somet
 
 ```minimap2 -ax sr NC_045512_Hu-1.fasta myfile_R1_001.fastq.gz myfile_R2_001.fastq.gz | samtools view -bS - > myfile.bam ```
 
-where the "|" symbol (called a "pipe") sends the output from the aligner to samtools view for compression into binary format, without requiring that we first save the file in the bulky SAM format. At this point we can take a look at the reads visually using IGV, which will require an additional indexing step. This can be accomplished using samtools as well, using ```samtools index myfile.bam```. 
+where the "|" symbol (called a "pipe") sends the output from the aligner to samtools view for compression into binary format, without requiring that we first save the file in the bulky SAM format. 
 
 These reads have been aligned, but they contain raw read information that we need to remove before performing analyses (sequencing primers and low quality bases, for example). To do this, we'll need to trim our reads. We'll do this using iVar, an amplicon sequencing package. Note that for metagenomic sequencing, a slightly different trimming procedure will be used. To perform trimming in iVar we first need to perform a sorting step:
 
 ```samtools sort -o myfile.sorted.bam myfile.bam```
 
-where ```-o``` specifies the name of the output file. Using the bed file that contains coordinates of the primers used to perform sequencing (this is specific to the sequencing protocl that was used), we can then perform trimming in iVar:
+where ```-o``` specifies the name of the output file. At this point we can take a look at the reads visually using IGV, which will require an additional indexing step. This can be accomplished using samtools as well, using ```samtools index myfile.bam```. Using the bed file that contains coordinates of the primers used to perform sequencing (this is specific to the sequencing protocl that was used), we can then perform trimming in iVar:
 
 ```ivar trim -x 4 -e -m 80 -i myfile.sorted.bam -b mybedfile.bed -p myfile.trimmed```
 

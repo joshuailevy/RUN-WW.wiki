@@ -67,3 +67,33 @@ ax.set_aspect('equal')
 plt.savefig('test_map_with_color.png')
 plt.close()
 ```
+
+where we've Another way is to use built-in functionality in geopandas, where we specify a "Categorical" input (here that's True or False). We also add a legend to show this data and specify a colormap for the plot. For alternative colormaps, check [here](https://matplotlib.org/stable/tutorials/colors/colormaps.html).
+
+```python
+colors = [True if i%2==0 else False for i in range(0,gdf.shape[0])]
+gdf['detected'] = colors
+#
+fig, ax = plt.subplots()
+ax = gdf.plot('detected',categorical=True,legend=True,cmap=plt.cm.Set1_r)
+ax.set_aspect('equal')
+# drop the axis labels
+plt.axis('off')
+plt.savefig('test_map_with_categorical.png')
+plt.close()
+```
+
+However we still haven't incorporated any geospatial map along with our data. Fortunately, ```contextily``` makes this pretty straightforward. We use a similar approach, but now add a "basemap" to our plot. 
+
+```python
+fig, ax = plt.subplots()
+ax = gdf.plot('detected',categorical=True,legend=True,cmap=plt.cm.Set1_r)
+cx.add_basemap(ax,source=cx.providers.Esri.WorldImagery,crs=gdf.crs)
+ax.set_aspect('equal')
+plt.axis('off')
+plt.savefig('test_map_with_basemap.png')
+plt.close()
+```
+
+Here we've used the "WorldImagery" satellite image dataset made available by Esri. There's many different options however. To see a list of all maps provided by Esri, for example, you can ```print cx.providers['Esri'])```. All providers can be found by doing ```print(cx.providers.keys())```. 
+
