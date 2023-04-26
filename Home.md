@@ -11,3 +11,4 @@ Contents:
 4. [Geospatial analyses](https://github.com/joshuailevy/RUN-WW/wiki/Geospatial-mapping-analysis-in-Python)
 5. [Remote computing: ssh basics](https://github.com/joshuailevy/RUN-WW/wiki/Remote-computing:-ssh-basics)
 6. [Version control: git and github](https://github.com/joshuailevy/RUN-WW/wiki/Version-control:-git-and-github)
+7. [Consensus calling and tree building](https://github.com/joshuailevy/RUN-WW/wiki/Consensus-Calling-and-Trees)
