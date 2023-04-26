@@ -53,6 +53,6 @@ Finally, once we have settled on an alignment, we can try to build a phylogeneti
 iqtree -s aligned_no_ref.fasta -m MFP
 ```
 
-
+The ```-m MFP``` option requests that IQTREE use its model finder option to identify an optimal evolutionary model for the available data. To visualize the resulting tree (filename will end with "treefile"), we can use the [FigTree](https://github.com/rambaut/figtree/releases/tag/v1.4.4) package.  
 
 
