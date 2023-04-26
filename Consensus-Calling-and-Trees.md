@@ -14,7 +14,7 @@ In order to determine whether or not standard consensus calling can be used, an 
  ```
 to check if there are mutations at frequencies that don't cluster near 0 or 1. For example, a mixed sample (for which consensus call won't work particularly well might look like the following: 
 
- ![image](images/mix_example.png)
+ ![image](mix_example.png)
 
 
 Where we see many mutations at intermediate frequencies. If this isn't the case, we can proceed with a consensus calling approach. We can do this using samtools and ivar:
